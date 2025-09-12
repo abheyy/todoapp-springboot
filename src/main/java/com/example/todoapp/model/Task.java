@@ -30,6 +30,10 @@ public class Task {
 
     private boolean completed;
 
+    private String userId;
+
     private LocalDate dueDate;
+
+    private String priority;
 
 }

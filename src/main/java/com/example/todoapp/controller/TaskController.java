@@ -64,4 +64,12 @@ public class TaskController {
     public ResponseEntity<List<Task>> findPendingTask(){
         return new ResponseEntity<>(taskService.findPendingTask(),HttpStatus.OK);
     }
+
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<Task>> getTasksByUser(@PathVariable String userId) {
+        return ResponseEntity.ok(taskService.getTasksByUserId(userId));
+    }
+
+
+
 }

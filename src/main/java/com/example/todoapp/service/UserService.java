@@ -1,5 +1,6 @@
 package com.example.todoapp.service;
 
+import com.example.todoapp.model.Task;
 import com.example.todoapp.model.User;
 import com.example.todoapp.repository.UserRepo;
 import lombok.Setter;
@@ -26,7 +27,7 @@ public class UserService {
     }
 
 
-
-
-
+    public List<User> getAllUser() {
+        return userRepo.findAll();
+    }
 }

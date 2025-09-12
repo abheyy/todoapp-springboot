@@ -4,6 +4,7 @@ import com.example.todoapp.model.Task;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.util.List;
 
 
@@ -25,5 +26,9 @@ count() → count how many tasks
 
 @Repository
 public interface TaskRepo extends MongoRepository<Task,String> {
+    List<Task> findByUserId(String userId);
     List<Task> findByCompleted(Boolean completed);
+    Task findByPriority(String priority);
+    Task findByDueDateBefore(LocalDate date);
+
 }

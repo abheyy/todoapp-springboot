@@ -4,6 +4,7 @@ import com.example.todoapp.repository.TaskRepo;
 import com.example.todoapp.model.Task;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 
@@ -63,4 +64,18 @@ public class TaskService {
     public List<Task> findPendingTask(){
         return taskRepo.findByCompleted(false);
     }
+
+    public Task findByPriority(String priority){
+        return taskRepo.findByPriority(priority);
+    }
+
+    public Task findByDueDateBefore(LocalDate date){
+        return taskRepo.findByDueDateBefore(date);
+    }
+
+    public List<Task> getTasksByUserId(String userId) {
+        return taskRepo.findByUserId(userId);
+    }
+
+
 }
